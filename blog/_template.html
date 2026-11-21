@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Post Title — Markos Karabinakis</title>
+<meta name="description" content="Markos Karabinakis — Lead Data Engineer at Herol Consulting and Undergraduate Researcher at the University of Ioannina.">
+<link rel="icon" href="../assets/img/favicon.svg?v=2" type="image/svg+xml">
+<link rel="stylesheet" href="../assets/css/style.css">
+<link rel="stylesheet" href="../assets/vendor/katex/katex.min.css">
+<link rel="stylesheet" id="hljs-light" href="../assets/vendor/hljs/hljs-light.min.css">
+<link rel="stylesheet" id="hljs-dark" href="../assets/vendor/hljs/hljs-dark.min.css" disabled>
+<script>try{var t=localStorage.getItem("theme");if(t)document.documentElement.setAttribute("data-theme",t)}catch(e){}</script>
+</head>
+<body data-page="post" data-root="../" data-section="blog">
+
+<header id="site-header" class="navbar"></header>
+
+<main class="section">
+  <div class="container">
+    <div class="layout">
+      <div class="col-main">
+        <div class="card">
+          <div class="card-content">
+            <h1 class="page-title" style="margin-bottom:.4rem">Post Title</h1>
+            <div class="meta" id="post-meta"></div>
+            <div class="content" style="margin-top:1.4rem">
+            <p>Opening paragraph. This file is a template: copy it, rename the copy, replace this text, then add an entry for it in <code>assets/js/data.js</code>.</p>
+
+            <h2>A Section</h2>
+            <p>Every <code>h2</code> and <code>h3</code> heading appears in the contents box in the sidebar.</p>
+            <h3>A Subsection</h3>
+            <ul>
+              <li>Lists work as normal.</li>
+              <li>So do <strong>bold</strong> and <em>italic</em>.</li>
+            </ul>
+
+            <h2>Code</h2>
+            <figure class="code-figure">
+              <figcaption>example.py</figcaption>
+              <pre><code class="language-python">def deltas(old, new, key):
+    merged = old.merge(new, on=key, how="outer", indicator=True)
+    return merged["_merge"].value_counts()</code></pre>
+            </figure>
+
+            <h2>References</h2>
+            <ul>
+              <li>Author, <em>Title</em>, Publisher, Year.</li>
+            </ul>
+            </div>
+            <div class="post-foot" id="post-foot"></div>
+          </div>
+        </div>
+      </div>
+      <aside class="col-side">
+        <div id="profile-widget" class="card"></div>
+        <div id="toc-widget"></div>
+      </aside>
+    </div>
+  </div>
+</main>
+
+<footer id="site-footer"></footer>
+
+<script src="../assets/vendor/katex/katex.min.js"></script>
+<script src="../assets/vendor/katex/auto-render.min.js"></script>
+<script src="../assets/vendor/hljs/highlight.min.js"></script>
+<script src="../assets/js/data.js"></script>
+<script src="../assets/js/site.js"></script>
+</body>
+</html>

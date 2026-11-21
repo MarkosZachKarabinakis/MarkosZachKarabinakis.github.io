@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Curriculum Vitae — Markos Karabinakis</title>
+<meta name="description" content="Markos Karabinakis — Lead Data Engineer at Herol Consulting and Undergraduate Researcher at the University of Ioannina.">
+<link rel="icon" href="assets/img/favicon.svg?v=2" type="image/svg+xml">
+<link rel="stylesheet" href="assets/css/style.css">
+<script>try{var t=localStorage.getItem("theme");if(t)document.documentElement.setAttribute("data-theme",t)}catch(e){}</script>
+</head>
+<body data-page="curriculum">
+
+<header id="site-header" class="navbar"></header>
+
+<main class="section">
+  <div class="container">
+    <div class="layout">
+      <div class="col-main">
+        <div class="card">
+          <div class="card-content content">
+            <h1 class="page-title">Curriculum Vitae</h1>
+            <p><a href="assets/markos-karabinakis-cv.pdf">Download as PDF</a> (one page)</p>
+
+            <h2>Experience</h2>
+            <h3>Herol Consulting GmbH <span class="cv-when">(May 2024 – present)</span></h3>
+            <p><strong>Lead Data Engineer</strong> (Jan 2025 – present)<br><strong>Junior Software Developer</strong> (May 2024 – Dec 2024)</p>
+            <p>Own Herol's core products, the ETL pipelines and the SYNQline orchestrator, from requirements through design, development, testing and deployment.</p>
+            <ul>
+              <li>Currently building an ETL pipeline for a major German software provider.</li>
+              <li>Delivered 9 production pipelines that integrate P&amp;I Loga / Scout, Sage HR, Saneware, Ventopay and Interflex. They have needed maintenance 3 times in 2 years and have saved clients hundreds of hours of manual work.</li>
+              <li>Built SYNQline, Herol's orchestrator based on Apache Airflow, with custom executors and operators, per-client accounts and its own deployment and update flow for clients. Replacing the paid third-party tool saved tens of thousands of euros.</li>
+              <li>Created an internal Python SDK for API calls, authentication and rate limiting across the HR platforms Herol integrates. Every pipeline is built on it.</li>
+              <li>Developed an optimised deltas algorithm in pandas that compares two versions of a dataset and sorts rows into new, updated, deleted and unchanged. It cut the comparison from 15 minutes to seconds.</li>
+              <li>As team lead, hired, onboarded and mentored 2 developers.</li>
+            </ul>
+
+            <h2>Research</h2>
+            <h3>University of Ioannina <span class="cv-when">(Oct 2026 – Oct 2027, expected)</span></h3>
+            <p><strong>Undergraduate Researcher, diploma thesis</strong></p>
+            <p>Semi-supervised (constrained) deep clustering, where real-world knowledge about the data guides how clusters are formed. Developing new methods and extending existing ones, supervised by Prof. Aristidis Likas and Giorgos Vardakas.</p>
+
+            <h2>Education</h2>
+            <h3>University of Ioannina, Department of Computer Science and Engineering <span class="cv-when">(2021 – present)</span></h3>
+            <p><strong>5-year diploma at integrated master's level (M.Eng.)</strong></p>
+            <p>Selected grades (out of 10): Linear Algebra 10, Machine Learning 8.5, Theory of Computation 8.5, Software Engineering 8.5, Discrete Mathematics I 8, Distributed Systems 8, Probability &amp; Statistics 7.5. Also took Deep Neural Networks, Computer Vision, Digital Image Processing and Computational Intelligence.</p>
+
+            <h2>Projects</h2>
+            <ul>
+              <li>Wrote a <a href="https://github.com/MarkosZachKarabinakis/Casepp-Compiler">compiler</a> for case++, a custom language, from a recursive-descent parser to a RISC-V backend. Supports recursion and nested functions via static links.</li>
+              <li>Timed <a href="https://github.com/MarkosZachKarabinakis/DS-MPI">static against dynamic MPI scheduling</a> in C.</li>
+              <li>Made the single-threaded <a href="https://github.com/MarkosZachKarabinakis/OS-KiWi-DB">Kiwi LSM-tree engine</a> safe for concurrent reads and writes using pthread mutexes in C. Benchmarked it from 5 to 80 threads and up to 800K operations, with an Amdahl's law analysis.</li>
+              <li>Built <a href="https://github.com/MarkosZachKarabinakis/KMeans-Scratch-Java">K-Means</a> and a <a href="https://github.com/MarkosZachKarabinakis/Neural-Network-Scratch-Java">neural network</a> with hand-written backpropagation, in Java with no ML libraries.</li>
+            </ul>
+
+            <h2>Skills</h2>
+            <p><strong>Programming</strong>: Python, Java, C, SQL, Bash</p>
+            <p><strong>Data &amp; integration</strong>: Apache Airflow, pandas, NumPy, SQLAlchemy, REST APIs, OAuth and API-key auth</p>
+            <p><strong>Databases</strong>: PostgreSQL, MySQL, Microsoft SQL Server, SQLite</p>
+            <p><strong>Machine learning</strong>: PyTorch, TensorFlow/Keras, scikit-learn, OpenCV</p>
+            <p><strong>Infrastructure</strong>: Docker, Docker Compose, GitHub Actions, Linux, Git</p>
+            <p><strong>Spoken languages</strong>: Greek (native), English (proficient), Italian (B2)</p>
+          </div>
+        </div>
+      </div>
+      <aside class="col-side">
+        <div id="profile-widget" class="card"></div>
+      </aside>
+    </div>
+  </div>
+</main>
+
+<footer id="site-footer"></footer>
+
+<script src="assets/js/data.js"></script>
+<script src="assets/js/site.js"></script>
+</body>
+</html>
