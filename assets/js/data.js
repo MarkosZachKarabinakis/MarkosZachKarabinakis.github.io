@@ -45,6 +45,15 @@ window.SITE = {
    },
    -------------------------------------------------------------------------- */
 window.POSTS = [
+  {
+    section: "article",
+    file: "a-first-look-into-semi-supervised-clustering.html",
+    title: "A First Look into Semi-Supervised Clustering",
+    subtitle: "Clustering is one of the classic old-school problems in Machine Learning. But how can we guide our algorithm towards a better solution?",
+    date: "2026-11-29",
+    tags: ["Clustering", "Semi-Supervised Learning", "Machine Learning"],
+    words: 819
+  }
 ];
 
 /* --------------------------------------------------------------------------

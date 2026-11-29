@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>A First Look into Semi-Supervised Clustering — Markos Karabinakis</title>
+<meta name="description" content="Markos Karabinakis — Lead Data Engineer at Herol Consulting and Undergraduate Researcher at the University of Ioannina.">
+<link rel="icon" href="../assets/img/favicon.svg?v=2" type="image/svg+xml">
+<link rel="stylesheet" href="../assets/css/style.css">
+<link rel="stylesheet" href="../assets/vendor/katex/katex.min.css">
+<link rel="stylesheet" id="hljs-light" href="../assets/vendor/hljs/hljs-light.min.css">
+<link rel="stylesheet" id="hljs-dark" href="../assets/vendor/hljs/hljs-dark.min.css" disabled>
+<script>try{var t=localStorage.getItem("theme");if(t)document.documentElement.setAttribute("data-theme",t)}catch(e){}</script>
+</head>
+<body data-page="post" data-root="../" data-section="article">
+
+<header id="site-header" class="navbar"></header>
+
+<main class="section">
+  <div class="container">
+    <div class="layout">
+      <div class="col-main">
+        <div class="card">
+          <div class="card-content">
+            <h1 class="page-title" style="margin-bottom:.3rem">A First Look into Semi-Supervised Clustering</h1>
+            <p class="byline" style="margin:0 0 .5rem;color:var(--muted);font-style:italic">By Markos Karabinakis</p>
+            <div class="meta" id="post-meta"></div>
+            <div class="content" style="margin-top:1.4rem">
+            <p>Clustering is one of the classic old-school problems in Machine Learning. But how can we guide our algorithm towards a better solution?</p>
+
+            <p>The goal of clustering is to find patterns in data - or otherwise known as, clusters. So given some data, our main goal is to find groups among them. Though the question is pretty straightforward, typically in a dataset we can find many good clustering solutions. For the same exact dataset we might end up getting completely different clustering solutions for numerous factors, such as the clustering algorithm we use, the number of clusters we want to find, pure randomness (for example, imagine a completely random initialization of k-means centers), hyperparameter settings of our algorithms, etc.</p>
+
+            <p>We can see an example of this. Below we have the exact same dataset, but we are using 2 different clustering algorithms, and as we can see, the points in the middle have been clustered differently.</p>
+
+            <figure class="figure">
+              <img src="img/Pasted%20image%2020261129175131.png" alt="Clustering example">
+            </figure>
+
+            <p>The "issue" here is that we do not have a strict yes or no on which clustering solution is better. This is the reason that clustering is usually dependent on "expert" knowledge around the data and the problem we are looking at. We can imagine that if we had an expert for the dataset here, we could wonder and ask about which solution makes more sense. For one problem/case, the expert might prefer the first solution, while for a different one, they might prefer the second one.</p>
+
+            <p>So now that we know what the point of clustering is and what its main "issue" is, we can introduce semi-supervised (or otherwise known as, constrained) clustering.</p>
+
+            <p>Semi-supervised clustering is a variation of the typical clustering problem we introduced above. In typical clustering we don't know anything about the labels of our data (so following the example above, our clustering algorithms don't know which data are supposed to be blue or red, for example). In semi-supervised clustering we have some background knowledge. Typically the knowledge we have, we represent it as a set of "must-link" &amp; "cannot-link" pairs. This simply means that we have, for some of our data, the knowledge of: should these 2 be together or not?</p>
+
+            <p>To give a short example, we can imagine that we have 10 data points (x, y) and we want to find 2 clusters. We also know in this case that, for example, data point #3 and data point #7 cannot link - aka, cannot be in the same cluster (or at least, they shouldn't be...).</p>
+
+            <p>Suppose then, like the example above, we have 2 different clustering solutions - in all metrics equal. So we don't have a reason to say one solution is better than the other. However, if solution1 has data points #3 &amp; #7 grouped in the same cluster, and solution2 has them in different clusters - in this case we can then say that solution2 is a better solution and that we can prefer it over solution1.</p>
+
+            <p>Now in reality - we don't make multiple clustering solutions and then try and compare one by one which one is the best and if our constraints (or knowledge) are satisfied. We create new algorithms and methods that take into account these constraints and provide us with solutions that satisfy them (hopefully).</p>
+
+            <p>My current research is on this exact topic - developing clustering algorithms that can effectively take into account knowledge about a problem (in the form of must-link &amp; cannot-link pairs) and create a clustering solution that will satisfy not only a general good clustering objective (such as compactness of a cluster) but also the constraints.</p>
+
+            <p>To make the effect more concrete, we can show a final example. In the graphs below we see 2 clustering solutions. The first one is from a clustering algorithm called DCSS, which is purely unsupervised. The second one is a variation I am working on in my research, called Semi-DCSS, which extends DCSS to also include constraints. At last, we also have the real labels of our data represented as colors.</p>
+
+            <p>The details of the algorithms and how they were made will be left for a different post; for now we just want to see the effect that constraints have on our solution.</p>
+
+            <p>Clustering solution with DCSS:</p>
+
+            <figure class="figure">
+              <img src="img/Pasted%20image%2020261129181542.png" alt="Clustering example">
+            </figure>
+
+            <p>Clustering solution with Semi-DCSS:</p>
+
+            <figure class="figure">
+              <img src="img/Pasted%20image%2020261129181603.png" alt="Clustering example">
+            </figure>
+
+            <p>If you pay attention and compare the 2 solutions, you will notice that the second solution (Semi-DCSS) is almost identical to the first one, with one important difference. Take a look at the brown and blue clusters. DCSS couldn't find a clean pattern to separate them, but with the introduction of constraints we were able to guide the clustering algorithm into a better solution, in the sense that it followed the constraints and provided "cleaner" clusters.</p>
+
+            <p>So finally, we can now see how constraints can help us guide our clustering solution towards one that is closest to our knowledge on the problem and that is not simply based on pure patterns.</p>
+            </div>
+            <div class="post-foot" id="post-foot"></div>
+          </div>
+        </div>
+      </div>
+      <aside class="col-side">
+        <div id="profile-widget" class="card"></div>
+        <div id="toc-widget"></div>
+      </aside>
+    </div>
+  </div>
+</main>
+
+<footer id="site-footer"></footer>
+
+<script src="../assets/vendor/katex/katex.min.js"></script>
+<script src="../assets/vendor/katex/auto-render.min.js"></script>
+<script src="../assets/vendor/hljs/highlight.min.js"></script>
+<script src="../assets/js/data.js"></script>
+<script src="../assets/js/site.js"></script>
+</body>
+</html>
