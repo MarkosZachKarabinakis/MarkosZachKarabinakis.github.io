@@ -5,7 +5,7 @@ contact: github.com/MarkosZachKarabinakis · linkedin.com/in/markos-karabinakis-
 ### Herol Consulting GmbH || May 2024 – present
 #### Lead Data Engineer || Jan 2025 – present
 #### Junior Software Developer || May 2024 – Dec 2024
-Own Herol's core products, the ETL pipelines and the SYNQline orchestrator, from requirements through design, development, testing and deployment.
+Lead the development of Herol's ETL pipelines and the SYNQline orchestrator, and see each project through from requirements to deployment.
 - Currently building an ETL pipeline for a major German software provider.
 - Delivered 9 production pipelines that integrate P&I Loga / Scout, Sage HR, Saneware, Ventopay and Interflex. They have needed maintenance 3 times in 2 years and have saved clients hundreds of hours of manual work.
 - Built SYNQline, Herol's orchestrator based on Apache Airflow, with custom executors and operators, per-client accounts and its own deployment and update flow for clients. Replacing the paid third-party tool saved tens of thousands of euros.

@@ -348,19 +348,8 @@
       var i = siblings.indexOf(entry);
       var newer = siblings[i - 1], older = siblings[i + 1];
       var tags = (entry.tags || []).map(function (t) { return "<span>#" + esc(t) + "</span>"; }).join("");
-      var permalink = /^https?:/.test(window.location.protocol) ? window.location.href.split("#")[0] : "";
-      var info =
-        '<div class="post-info">' +
-          '<p class="pi-title">' + esc(entry.title) + "</p>" +
-          (permalink ? '<p class="pi-link"><a href="' + esc(permalink) + '">' + esc(permalink) + "</a></p>" : '<p class="pi-link"></p>') +
-          '<div class="pi-grid">' +
-            "<div><span>Author</span><b>" + esc(SITE.name) + "</b></div>" +
-            "<div><span>Posted on</span><b>" + fmtDate(entry.date) + "</b></div>" +
-            "<div><span>Updated on</span><b>" + fmtDate(entry.updated || entry.date) + "</b></div>" +
-          "</div>" +
-        "</div>";
-      foot.innerHTML = info +
-        (tags ? '<div class="tags" style="margin-bottom:1rem">' + tags + "</div>" : "") +
+      foot.innerHTML =
+        (tags ? '<div class="tags" style="margin:2rem 0 1rem">' + tags + "</div>" : "") +
         '<div class="post-nav">' +
           (older ? '<a href="' + postUrl(older) + '">&larr; ' + esc(older.title) + "</a>" : "<span></span>") +
           (newer ? '<a class="next" href="' + postUrl(newer) + '">' + esc(newer.title) + " &rarr;</a>" : "<span></span>") +
